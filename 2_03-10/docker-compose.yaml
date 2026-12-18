@@ -8,13 +8,13 @@ services:
       context: ./backend
       dockerfile: Dockerfile.backend
     environment:
-      REDIS_HOST: redis-cache
-      POSTGRES_HOST: database
+      REDIS_HOST: redis
+      POSTGRES_HOST: db
       POSTGRES_PASSWORD: example
     depends_on: [redis]
   redis:
     image: redis:alpine3.22
-  database:
+  db:
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
