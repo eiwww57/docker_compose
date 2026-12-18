@@ -11,8 +11,8 @@ services:
       REDIS_HOST: redis-cache
       POSTGRES_HOST: database
       POSTGRES_PASSWORD: example
-    depends_on: [redis-cache]
-  redis-cache:
+    depends_on: [redis]
+  redis:
     image: redis:alpine3.22
   database:
     image: postgres:18-alpine
